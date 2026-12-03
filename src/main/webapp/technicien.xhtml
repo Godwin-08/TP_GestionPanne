@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Techniciens - Gestion des Pannes</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+    <div class="navbar">
+        <div class="navbar-inner">
+            <h:link outcome="index" styleClass="brand">
+                <span class="brand-dot"></span> GestionPannes
+            </h:link>
+            <div class="nav-links">
+                <h:link value="Accueil" outcome="index" styleClass="nav-link" />
+                <h:link value="Pannes" outcome="panne" styleClass="nav-link" />
+                <h:link value="Matériels" outcome="materiel" styleClass="nav-link" />
+                <h:link value="Utilisateurs" outcome="utilisateur" styleClass="nav-link" />
+                <h:link value="Techniciens" outcome="technicien" styleClass="nav-link active" />
+                <h:link value="Sites" outcome="site" styleClass="nav-link" />
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Gestion des techniciens</h1>
+            <p class="page-subtitle">Équipe technique chargée du diagnostic et de la résolution des pannes</p>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">#{technicienBean.technicien.idTechnicien == null ? 'Ajouter un technicien' : 'Modifier le technicien'}</h2>
+            <h:form>
+                <h:panelGrid columns="2" styleClass="form-grid">
+                    <h:outputLabel value="Nom :" />
+                    <h:inputText value="#{technicienBean.technicien.nom}" required="true" />
+
+                    <h:outputLabel value="Spécialité :" />
+                    <h:inputText value="#{technicienBean.technicien.specialite}" />
+                </h:panelGrid>
+
+                <div class="form-actions">
+                    <h:commandButton value="Enregistrer" action="#{technicienBean.save}" styleClass="btn btn-primary" />
+                    <h:commandButton value="Annuler" action="#{technicienBean.cancel}" immediate="true" styleClass="btn btn-secondary" />
+                </div>
+                <h:messages styleClass="messages" />
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Liste des techniciens</h2>
+            <h:form>
+                <div class="table-wrapper">
+                    <h:dataTable value="#{technicienBean.techniciens}" var="t" styleClass="data-table">
+                        <h:column>
+                            <f:facet name="header">ID</f:facet>
+                            ##{t.idTechnicien}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Nom</f:facet>
+                            #{t.nom}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Spécialité</f:facet>
+                            #{t.specialite}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Actions</f:facet>
+                            <div class="actions-cell">
+                                <h:commandButton value="Modifier" action="#{technicienBean.edit(t)}" styleClass="btn btn-secondary btn-sm" />
+                                <h:commandButton value="Supprimer" action="#{technicienBean.delete(t)}"
+                                                 onclick="return confirm('Supprimer ce technicien ?');"
+                                                 styleClass="btn btn-danger btn-sm" />
+                            </div>
+                        </h:column>
+                    </h:dataTable>
+                </div>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>

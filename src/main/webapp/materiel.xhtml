@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Matériels - Gestion des Pannes</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+    <div class="navbar">
+        <div class="navbar-inner">
+            <h:link outcome="index" styleClass="brand">
+                <span class="brand-dot"></span> GestionPannes
+            </h:link>
+            <div class="nav-links">
+                <h:link value="Accueil" outcome="index" styleClass="nav-link" />
+                <h:link value="Pannes" outcome="panne" styleClass="nav-link" />
+                <h:link value="Matériels" outcome="materiel" styleClass="nav-link active" />
+                <h:link value="Utilisateurs" outcome="utilisateur" styleClass="nav-link" />
+                <h:link value="Techniciens" outcome="technicien" styleClass="nav-link" />
+                <h:link value="Sites" outcome="site" styleClass="nav-link" />
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Gestion des matériels</h1>
+            <p class="page-subtitle">Inventaire du parc informatique par site et utilisateur affecté</p>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">#{materielBean.materiel.idMateriel == null ? 'Ajouter un matériel' : 'Modifier le matériel'}</h2>
+            <h:form>
+                <h:panelGrid columns="2" styleClass="form-grid">
+                    <h:outputLabel value="Type :" />
+                    <h:inputText value="#{materielBean.materiel.type}" required="true" />
+
+                    <h:outputLabel value="État :" />
+                    <h:inputText value="#{materielBean.materiel.etat}" required="true" />
+
+                    <h:outputLabel value="Site :" />
+                    <h:selectOneMenu value="#{materielBean.materiel.site}" required="true">
+                        <f:selectItem itemLabel="-- Choisir un site --" itemValue="#{null}" noSelectionOption="true" />
+                        <f:selectItems value="#{materielBean.sites}" var="s"
+                                       itemValue="#{s}" itemLabel="#{s.nom}" />
+                    </h:selectOneMenu>
+
+                    <h:outputLabel value="Utilisateur affecté :" />
+                    <h:selectOneMenu value="#{materielBean.materiel.utilisateur}" required="true">
+                        <f:selectItem itemLabel="-- Choisir un utilisateur --" itemValue="#{null}" noSelectionOption="true" />
+                        <f:selectItems value="#{materielBean.utilisateurs}" var="u"
+                                       itemValue="#{u}" itemLabel="#{u.nom} (#{u.email})" />
+                    </h:selectOneMenu>
+                </h:panelGrid>
+
+                <div class="form-actions">
+                    <h:commandButton value="Enregistrer" action="#{materielBean.save}" styleClass="btn btn-primary" />
+                    <h:commandButton value="Annuler" action="#{materielBean.cancel}" immediate="true" styleClass="btn btn-secondary" />
+                </div>
+                <h:messages styleClass="messages" />
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Liste des matériels</h2>
+            <h:form>
+                <div class="table-wrapper">
+                    <h:dataTable value="#{materielBean.materiels}" var="m" styleClass="data-table">
+                        <h:column>
+                            <f:facet name="header">ID</f:facet>
+                            ##{m.idMateriel}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Type</f:facet>
+                            #{m.type}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">État</f:facet>
+                            #{m.etat}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Site</f:facet>
+                            #{m.site != null ? m.site.nom : ''}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Utilisateur</f:facet>
+                            #{m.utilisateur != null ? m.utilisateur.nom : ''}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Actions</f:facet>
+                            <div class="actions-cell">
+                                <h:commandButton value="Modifier" action="#{materielBean.edit(m)}" styleClass="btn btn-secondary btn-sm" />
+                                <h:commandButton value="Supprimer" action="#{materielBean.delete(m)}"
+                                                 onclick="return confirm('Supprimer ce matériel ?');"
+                                                 styleClass="btn btn-danger btn-sm" />
+                            </div>
+                        </h:column>
+                    </h:dataTable>
+                </div>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>

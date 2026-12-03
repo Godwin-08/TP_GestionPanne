@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Accueil - Gestion des Pannes</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+    <div class="navbar">
+        <div class="navbar-inner">
+            <h:link outcome="index" styleClass="brand">
+                <span class="brand-dot"></span> GestionPannes
+            </h:link>
+            <div class="nav-links">
+                <h:link value="Accueil" outcome="index" styleClass="nav-link active" />
+                <h:link value="Pannes" outcome="panne" styleClass="nav-link" />
+                <h:link value="Matériels" outcome="materiel" styleClass="nav-link" />
+                <h:link value="Utilisateurs" outcome="utilisateur" styleClass="nav-link" />
+                <h:link value="Techniciens" outcome="technicien" styleClass="nav-link" />
+                <h:link value="Sites" outcome="site" styleClass="nav-link" />
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Tableau de bord</h1>
+            <p class="page-subtitle">Suivi en temps réel des pannes actuellement en cours de traitement</p>
+        </div>
+
+        <div class="kpi-row">
+            <div class="kpi-card">
+                <div class="kpi-label">Pannes déclarées</div>
+                <div class="kpi-value">#{panneBean.nombrePannesDeclarees}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Pannes en cours</div>
+                <div class="kpi-value">#{panneBean.nombrePannesEnCours}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Pannes résolues</div>
+                <div class="kpi-value">#{panneBean.nombrePannesResolues}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Pannes clôturées</div>
+                <div class="kpi-value">#{panneBean.nombrePannesCloturees}</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Interventions en cours</h2>
+            <h:messages styleClass="messages" />
+
+            <h:form>
+                <div class="table-wrapper">
+                    <h:dataTable value="#{panneBean.pannesEnCours}" var="p" styleClass="data-table"
+                                 rendered="#{not empty panneBean.pannesEnCours}">
+                        <h:column>
+                            <f:facet name="header">ID</f:facet>
+                            ##{p.idPanne}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Date</f:facet>
+                            <h:outputText value="#{p.datePanne}">
+                                <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Description</f:facet>
+                            #{p.description}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Matériel</f:facet>
+                            #{p.materiel != null ? p.materiel.type : ''}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Technicien</f:facet>
+                            #{p.technicien != null ? p.technicien.nom : ''}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Priorité</f:facet>
+                            <span class="badge badge-#{p.priorite}">#{p.priorite}</span>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Statut</f:facet>
+                            <span class="badge badge-#{p.statut}">#{p.statut}</span>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Action</f:facet>
+                            <h:commandButton value="Marquer résolue" action="#{panneBean.avancer(p)}"
+                                             styleClass="btn btn-success btn-sm" />
+                        </h:column>
+                    </h:dataTable>
+                </div>
+
+                <h:panelGroup rendered="#{empty panneBean.pannesEnCours}">
+                    <div class="empty-state">Aucune panne en cours actuellement.</div>
+                </h:panelGroup>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>
