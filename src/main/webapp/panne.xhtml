@@ -37,14 +37,14 @@
                     <h:inputTextarea value="#{panneBean.panne.description}" rows="3" required="true" />
 
                     <h:outputLabel value="Matériel :" />
-                    <h:selectOneMenu value="#{panneBean.panne.materiel}" required="true">
+                    <h:selectOneMenu value="#{panneBean.panne.materiel}" converter="materielConverter" required="true">
                         <f:selectItem itemLabel="-- Choisir un matériel --" itemValue="#{null}" noSelectionOption="true" />
                         <f:selectItems value="#{panneBean.materiels}" var="m"
                                        itemValue="#{m}" itemLabel="#{m.type} (#{m.site != null ? m.site.nom : 'Sans site'})" />
                     </h:selectOneMenu>
 
                     <h:outputLabel value="Technicien :" />
-                    <h:selectOneMenu value="#{panneBean.panne.technicien}" required="true">
+                    <h:selectOneMenu value="#{panneBean.panne.technicien}" converter="technicienConverter" required="true">
                         <f:selectItem itemLabel="-- Choisir un technicien --" itemValue="#{null}" noSelectionOption="true" />
                         <f:selectItems value="#{panneBean.techniciens}" var="t"
                                        itemValue="#{t}" itemLabel="#{t.nom} (#{t.specialite})" />

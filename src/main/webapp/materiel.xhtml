@@ -40,14 +40,14 @@
                     <h:inputText value="#{materielBean.materiel.etat}" required="true" />
 
                     <h:outputLabel value="Site :" />
-                    <h:selectOneMenu value="#{materielBean.materiel.site}" required="true">
+                    <h:selectOneMenu value="#{materielBean.materiel.site}" converter="siteConverter" required="true">
                         <f:selectItem itemLabel="-- Choisir un site --" itemValue="#{null}" noSelectionOption="true" />
                         <f:selectItems value="#{materielBean.sites}" var="s"
                                        itemValue="#{s}" itemLabel="#{s.nom}" />
                     </h:selectOneMenu>
 
                     <h:outputLabel value="Utilisateur affecté :" />
-                    <h:selectOneMenu value="#{materielBean.materiel.utilisateur}" required="true">
+                    <h:selectOneMenu value="#{materielBean.materiel.utilisateur}" converter="utilisateurConverter" required="true">
                         <f:selectItem itemLabel="-- Choisir un utilisateur --" itemValue="#{null}" noSelectionOption="true" />
                         <f:selectItems value="#{materielBean.utilisateurs}" var="u"
                                        itemValue="#{u}" itemLabel="#{u.nom} (#{u.email})" />

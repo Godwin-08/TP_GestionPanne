@@ -6,23 +6,45 @@ import jakarta.ejb.EJB;
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
+import jakarta.faces.convert.ConverterException;
 import jakarta.faces.convert.FacesConverter;
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
 
-@FacesConverter(forClass = Utilisateur.class, managed = true)
+@FacesConverter(value = "utilisateurConverter", forClass = Utilisateur.class, managed = true)
 public class UtilisateurConverter implements Converter<Utilisateur> {
 
     @EJB
     private UtilisateurService utilisateurService;
 
-    @Override
-    public Utilisateur getAsObject(FacesContext ctx, UIComponent comp, String value) {
-        if (value == null || value.isEmpty()) return null;
-        return utilisateurService.findById(Integer.valueOf(value));
+    private UtilisateurService getService() {
+        if (utilisateurService == null) {
+            try {
+                utilisateurService = InitialContext.doLookup("java:module/UtilisateurService");
+            } catch (NamingException e) {
+                throw new ConverterException("Impossible de localiser UtilisateurService", e);
+            }
+        }
+        return utilisateurService;
     }
 
     @Override
-    public String getAsString(FacesContext ctx, UIComponent comp, Utilisateur u) {
-        if (u == null || u.getIdUtilisateur() == null) return "";
-        return u.getIdUtilisateur().toString();
+    public Utilisateur getAsObject(FacesContext context, UIComponent component, String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        try {
+            return getService().findById(Integer.valueOf(value));
+        } catch (NumberFormatException e) {
+            throw new ConverterException("ID d'utilisateur invalide : " + value, e);
+        }
+    }
+
+    @Override
+    public String getAsString(FacesContext context, UIComponent component, Utilisateur value) {
+        if (value == null || value.getIdUtilisateur() == null) {
+            return "";
+        }
+        return String.valueOf(value.getIdUtilisateur());
     }
 }

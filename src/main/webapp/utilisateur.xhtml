@@ -40,7 +40,7 @@
                     <h:inputText value="#{utilisateurBean.utilisateur.email}" required="true" />
 
                     <h:outputLabel value="Site :" />
-                    <h:selectOneMenu value="#{utilisateurBean.utilisateur.site}" required="true">
+                    <h:selectOneMenu value="#{utilisateurBean.utilisateur.site}" converter="siteConverter" required="true">
                         <f:selectItem itemLabel="-- Choisir un site --" itemValue="#{null}" noSelectionOption="true" />
                         <f:selectItems value="#{utilisateurBean.sites}" var="s"
                                        itemValue="#{s}" itemLabel="#{s.nom}" />
